@@ -174,10 +174,6 @@
   animation: landing-gradient-sheen 9s linear infinite;
 }
 
-.landing-page .hero-demo-shell {
-  animation: landing-demo-float 7s ease-in-out infinite;
-}
-
 .landing-page.motion-ready [data-reveal] {
   opacity: 0;
   transform: translateY(22px) scale(0.99);
@@ -245,16 +241,6 @@
 @keyframes landing-gradient-sheen {
   to {
     background-position: 220% center;
-  }
-}
-
-@keyframes landing-demo-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
   }
 }
 
