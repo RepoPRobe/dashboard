@@ -8,9 +8,10 @@ import BrandName from "@/components/BrandName";
 
 interface AppHeaderProps {
   currentPage?: "dashboard" | "installation" | "support" | "support-admin";
+  callbackUrl?: string;
 }
 
-export default function AppHeader({ currentPage }: AppHeaderProps) {
+export default function AppHeader({ currentPage, callbackUrl }: AppHeaderProps) {
   const { status } = useSession();
 
   return (
@@ -58,7 +59,7 @@ export default function AppHeader({ currentPage }: AppHeaderProps) {
               Support
             </Link>
           )}
-          <LoginButtons compact />
+          <LoginButtons compact callbackUrl={callbackUrl} />
         </div>
       </nav>
     </header>

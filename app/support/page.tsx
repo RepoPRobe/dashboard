@@ -57,7 +57,7 @@ export default function SupportPage() {
                 continue;
             }
             if (file.size > MAX_FILE_SIZE) {
-                validationMessages.push(`${file.name} exceeds the 4 MB per-image limit.`);
+                validationMessages.push(`${file.name} exceeds the ${MAX_FILE_SIZE/1024/1024} MB per-image limit.`);
                 continue;
             }
             validFiles.push(file);
@@ -96,7 +96,7 @@ export default function SupportPage() {
     if (sessionStatus === "unauthenticated") {
         return (
             <div className="min-h-screen bg-slate-50 text-slate-900">
-                <AppHeader currentPage="support" />
+                <AppHeader currentPage="support" callbackUrl="/support" />
                 <main className="flex justify-center px-5 py-16 sm:px-8 sm:py-20">
                     <section className="h-fit w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                         <h1 className="text-xl font-semibold">Sign in to contact support</h1>
@@ -160,7 +160,7 @@ export default function SupportPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">
-            <AppHeader currentPage="support" />
+            <AppHeader currentPage="support" callbackUrl="/support" />
             <main className="px-5 py-16 sm:px-8 sm:py-12">
                 <div className="mx-auto max-w-3xl">
                     <header className="mb-8">
@@ -250,7 +250,7 @@ export default function SupportPage() {
                                         <p className="mt-1 text-xs text-slate-500">
                                             {getReadableSupportedImageTypes()} & up to {MAX_ATTACHMENTS} images, {MAX_FILE_SIZE / 1024 / 1024} MB each.</p>
                                     </div>
-                                    <label className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 ${isSubmitting || attachments.length >= MAX_ATTACHMENTS ? "pointer-events-none opacity-50" : ""}`}>
+                                    <label className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 ${isSubmitting || attachments.length >= MAX_ATTACHMENTS ? "pointer-events-none opacity-50" : ""}`}>
                                         <ImagePlus aria-hidden="true" className="h-4 w-4" />
                                         Add images
                                         <input
