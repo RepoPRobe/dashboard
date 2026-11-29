@@ -153,3 +153,123 @@
 .pr-sheet-scroll::-webkit-scrollbar-thumb:hover {
   background-color: rgb(100 116 139 / 0.8);
 }
+
+.landing-page .hero-aurora {
+  transform-origin: center;
+  animation: landing-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.landing-page .hero-gradient-text {
+  background-image: linear-gradient(
+    110deg,
+    #c8caff 12%,
+    #ffffff 42%,
+    #a5b4fc 68%,
+    #c8caff 88%
+  );
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: landing-gradient-sheen 9s linear infinite;
+}
+
+.landing-page .hero-demo-shell {
+  animation: landing-demo-float 7s ease-in-out infinite;
+}
+
+.landing-page.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.landing-page.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.landing-page .hero-copy > [data-reveal]:nth-child(1) {
+  transition-delay: 80ms;
+}
+
+.landing-page .hero-copy > [data-reveal]:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.landing-page .hero-copy > [data-reveal]:nth-child(3) {
+  transition-delay: 280ms;
+}
+
+.landing-page .hero-copy > [data-reveal]:nth-child(4) {
+  transition-delay: 380ms;
+}
+
+.landing-page .landing-stagger > [data-reveal]:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.landing-page .landing-stagger > [data-reveal]:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.landing-page .landing-stagger > [data-reveal]:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.landing-page .landing-card {
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.landing-page .landing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(165 180 252 / 0.32);
+  box-shadow: 0 18px 42px -26px rgb(129 140 248 / 0.45);
+}
+
+@keyframes landing-aurora-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes landing-gradient-sheen {
+  to {
+    background-position: 220% center;
+  }
+}
+
+@keyframes landing-demo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page.motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

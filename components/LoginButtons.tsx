@@ -10,6 +10,7 @@ interface LoginButtonsProps {
   onClick?: () => void;
   variant?: "button" | "link";
   inverse?: boolean;
+  callbackUrl?: string;
 }
 
 export default function LoginButtons({
@@ -18,6 +19,7 @@ export default function LoginButtons({
   onClick,
   variant = "button",
   inverse = false,
+  callbackUrl = "/dashboard",
 }: LoginButtonsProps) {
   const { data: session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -88,7 +90,7 @@ export default function LoginButtons({
       type="button"
       onClick={() => {
         onClick?.();
-        void signIn("github", { callbackUrl: "/dashboard" });
+        void signIn("github", { callbackUrl });
       }}
       className={`${buttonClassName} ${className}`}
     >

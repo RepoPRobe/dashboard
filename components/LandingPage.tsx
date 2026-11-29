@@ -269,6 +269,40 @@ function DemoPlayer({
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { status } = useSession();
+  const landingRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = landingRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const elements = root.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    root.classList.add("motion-ready");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      root.classList.remove("motion-ready");
+    };
+  }, []);
 
   const glassButton =
     "border border-white/20 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition hover:border-white/30 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171B46]";
@@ -283,7 +317,8 @@ export default function LandingPage() {
 
   return (
     <main
-      className="min-h-screen overflow-hidden bg-[#11163A] text-white selection:bg-[#5145FF]/40"
+      ref={landingRef}
+      className="landing-page min-h-screen overflow-hidden bg-[#11163A] text-white selection:bg-[#5145FF]/40"
       style={{
         backgroundImage:
           "linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(145deg, #11163A 0%, #24205A 42%, #171B46 68%, #0E1434 100%)",
@@ -314,6 +349,12 @@ export default function LandingPage() {
             {status === "authenticated" && (
               <Link href="/dashboard" className={dashboardButton}>
                 Dashboard
+              </Link>
+            )}
+
+            {status === "authenticated" && (
+              <Link href="/support" className="rounded-md px-2 py-2 text-sm font-medium text-indigo-100/80 transition hover:text-white">
+                Support
               </Link>
             )}
 
@@ -351,6 +392,16 @@ export default function LandingPage() {
               </Link>
             )}
 
+            {status === "authenticated" && (
+              <Link
+                href="/support"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-3 text-sm text-indigo-100 hover:bg-white/10"
+              >
+                Support
+              </Link>
+            )}
+
             <LoginButtons
               compact
               className="w-full"
@@ -373,27 +424,27 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
-        <div className="absolute inset-0 -z-10 opacity-90 bg-[radial-gradient(circle_at_50%_18%,rgba(129,140,248,0.34),transparent_27%),radial-gradient(circle_at_14%_72%,rgba(99,102,241,0.18),transparent_24%),radial-gradient(circle_at_86%_64%,rgba(244,114,182,0.10),transparent_20%)] mask-[linear-gradient(to_bottom,black_0%,black_70%,transparent_100%)]" />
+        <div className="hero-aurora absolute inset-0 -z-10 opacity-90 bg-[radial-gradient(circle_at_50%_18%,rgba(129,140,248,0.34),transparent_27%),radial-gradient(circle_at_14%_72%,rgba(99,102,241,0.18),transparent_24%),radial-gradient(circle_at_86%_64%,rgba(244,114,182,0.10),transparent_20%)] mask-[linear-gradient(to_bottom,black_0%,black_70%,transparent_100%)]" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center text-white">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-indigo-100 backdrop-blur">
+          <div className="hero-copy mx-auto max-w-3xl text-center text-white">
+            <div data-reveal className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3.5 py-2 text-xs font-medium text-indigo-100 backdrop-blur">
               <GitBranch size={14} />
               Pull request conflict awareness
             </div>
 
-            <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+            <h1 data-reveal className="text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Catch code conflicts
-              <span className="mt-1 block font-serif text-[1.08em] font-normal italic text-[#C8CAFF]">
+              <span className="hero-gradient-text mt-1 block font-serif text-[1.08em] font-normal italic text-[#C8CAFF]">
                 before they reach main.
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-indigo-100/80 sm:text-base">
+            <p data-reveal className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-indigo-100/80 sm:text-base">
               RepoPRobe shows where pull requests overlap, so your team can review
               the right files and resolve concerns before integration.
             </p>
 
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <div data-reveal className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href={GITHUB_APP_URL}
                 target="_blank"
@@ -415,9 +466,9 @@ export default function LandingPage() {
           </div>
 
           {/* Main product demo */}
-          <div className="relative mx-auto mt-12 max-w-5xl sm:mt-14">
+          <div data-reveal className="hero-demo relative mx-auto mt-12 max-w-5xl sm:mt-14">
             <div className="absolute -inset-5 rounded-[28px] bg-indigo-400/10 blur-2xl" />
-            <div className="relative overflow-hidden rounded-2xl bg-[#111827] shadow-[0_30px_100px_-30px_rgba(0,0,0,0.8)]">
+            <div className="hero-demo-shell relative overflow-hidden rounded-2xl bg-[#111827] shadow-[0_30px_100px_-30px_rgba(0,0,0,0.8)]">
               <div className="flex h-11 items-center gap-2 border-b border-white/10 bg-[#151A31] px-4">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B6B]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFD93D]" />
@@ -440,7 +491,7 @@ export default function LandingPage() {
       {/* Demo videos */}
       <section className="px-5 py-20 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">
               Product walkthrough
             </p>
@@ -455,14 +506,15 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
-            {demoBites.map((bite, index) => {
+          <div className="landing-stagger mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
+            {demoBites.map((bite) => {
               const Icon = bite.icon;
 
               return (
                 <article
                   key={bite.title}
-                  className="overflow-hidden rounded-xl bg-[#151A31]/80 shadow-xl shadow-black/10 backdrop-blur-sm"
+                  data-reveal
+                  className="landing-card overflow-hidden rounded-xl bg-[#151A31]/80 shadow-xl shadow-black/10 backdrop-blur-sm"
                 >
                   <DemoPlayer
                     video={bite.video}
@@ -498,7 +550,7 @@ export default function LandingPage() {
         className="scroll-mt-24 border-y border-white/10 bg-white/2.5 px-5 py-20 sm:px-8 sm:py-24"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <div data-reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">
               Why RepoPRobe
             </p>
@@ -513,14 +565,15 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="landing-stagger mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => {
               const Icon = feature.icon;
 
               return (
                 <article
                   key={feature.title}
-                  className="group rounded-xl border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0.035)_100%)] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300/30 hover:bg-white/8 hover:shadow-md hover:shadow-black/10"
+                  data-reveal
+                  className="landing-card group rounded-xl border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0.035)_100%)] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300/30 hover:bg-white/8 hover:shadow-md hover:shadow-black/10"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#5145FF]/20 text-indigo-200 transition-all group-hover:bg-[#5145FF]/30">
                     <Icon size={21} />
@@ -546,7 +599,7 @@ export default function LandingPage() {
         className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <div>
+          <div data-reveal>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">
               Simple workflow
             </p>
@@ -561,14 +614,15 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="landing-stagger space-y-4">
             {workflowSteps.map((step) => {
               const Icon = step.icon;
 
               return (
                 <div
                   key={step.number}
-                  className="flex gap-5 rounded-xl border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0.035)_100%)] p-5 shadow-sm shadow-black/10 sm:p-6"
+                  data-reveal
+                  className="landing-card flex gap-5 rounded-xl border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0.035)_100%)] p-5 shadow-sm shadow-black/10 sm:p-6"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#5145FF]/20 text-indigo-200">
                     <Icon size={20} />
@@ -597,6 +651,7 @@ export default function LandingPage() {
       {/* Final CTA */}
       <section className="px-5 pb-20 sm:px-8 sm:pb-24">
         <div
+          data-reveal
           className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-indigo-300/20 px-6 py-14 text-center shadow-2xl shadow-black/10 sm:px-12 sm:py-16"
           style={{
             backgroundImage:
@@ -646,9 +701,10 @@ export default function LandingPage() {
             </span>
           </Link>
 
-          <p className="text-center text-xs text-indigo-100/55">
-            A clearer way to coordinate work across parallel pull requests.
-          </p>
+          <nav aria-label="Legal pages" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-indigo-100/70">
+            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+          </nav>
         </div>
       </footer>
     </main>
