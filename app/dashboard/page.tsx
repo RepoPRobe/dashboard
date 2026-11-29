@@ -68,9 +68,14 @@ export default function Dashboard() {
             <AppHeader currentPage="dashboard" />
             <main className="px-6 py-8 sm:px-10">
               <div className="mx-auto max-w-5xl">
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-                    <p className="mt-2 text-slate-600">Manage the GitHub installations connected to your account.</p>
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+                        <p className="mt-2 text-slate-600">Manage the GitHub installations connected to your account.</p>
+                    </div>
+                    <Link href="/dashboard/support" className="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                        Support inbox
+                    </Link>
                 </div>
                 <div aria-labelledby="installations-heading">
                     <div className="mb-4 flex items-center justify-between">

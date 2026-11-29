@@ -7,7 +7,7 @@ import LoginButtons from "@/components/LoginButtons";
 import BrandName from "@/components/BrandName";
 
 interface AppHeaderProps {
-  currentPage?: "dashboard" | "installation";
+  currentPage?: "dashboard" | "installation" | "support" | "support-admin";
 }
 
 export default function AppHeader({ currentPage }: AppHeaderProps) {
@@ -30,12 +30,32 @@ export default function AppHeader({ currentPage }: AppHeaderProps) {
         </Link>
 
         <div className="flex min-w-0 items-center gap-1">
+          <Link
+            href="/privacy"
+            className="hidden rounded-md px-1.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600 lg:inline"
+          >
+            Privacy
+          </Link>
+          <Link
+            href="/terms"
+            className="hidden rounded-md px-1.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600 lg:inline"
+          >
+            Terms
+          </Link>
           {status === "authenticated" && currentPage !== "dashboard" && (
             <Link
               href="/dashboard"
               className="rounded-md px-1.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600"
             >
               Dashboard
+            </Link>
+          )}
+          {status === "authenticated" && currentPage !== "support" && (
+            <Link
+              href="/support"
+              className="rounded-md px-1.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600"
+            >
+              Support
             </Link>
           )}
           <LoginButtons compact />
