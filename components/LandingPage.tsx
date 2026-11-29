@@ -121,6 +121,7 @@ function DemoPlayer({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const shouldContinuePlaybackRef = useRef(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -128,6 +129,8 @@ function DemoPlayer({
   const playVideo = () => {
     const player = videoRef.current;
     if (!player) return;
+
+    shouldContinuePlaybackRef.current = true;
 
     if (player.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
       player.load();
@@ -154,6 +157,7 @@ function DemoPlayer({
       }
       aria-label={isExpanded ? `${label} expanded player` : undefined}
       onClose={() => {
+        shouldContinuePlaybackRef.current = false;
         videoRef.current?.pause();
         setHasStarted(false);
         setIsPlaying(false);
@@ -182,14 +186,20 @@ function DemoPlayer({
           ref={videoRef}
           className="h-full w-full object-contain"
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={label}
           onPlay={() => {
+            if (!shouldContinuePlaybackRef.current) {
+              videoRef.current?.pause();
+              return;
+            }
+
             setHasStarted(true);
             setIsPlaying(true);
           }}
           onPause={() => setIsPlaying(false)}
           onEnded={() => {
+            shouldContinuePlaybackRef.current = false;
             setHasStarted(false);
             setIsPlaying(false);
           }}
@@ -468,8 +478,8 @@ export default function LandingPage() {
           {/* Main product demo */}
           <div data-reveal className="hero-demo relative mx-auto mt-12 max-w-5xl sm:mt-14">
             <div className="absolute -inset-5 rounded-[28px] bg-indigo-400/10 blur-2xl" />
-            <div className="hero-demo-shell relative overflow-hidden rounded-2xl bg-[#111827] shadow-[0_30px_100px_-30px_rgba(0,0,0,0.8)]">
-              <div className="flex h-11 items-center gap-2 border-b border-white/10 bg-[#151A31] px-4">
+            <div className="relative overflow-hidden rounded-2xl bg-[#111827] shadow-[0_30px_100px_-30px_rgba(0,0,0,0.8)]">
+              <div className="relative z-10 flex h-11 items-center gap-2 border-b border-white/10 bg-[#151A31] px-4">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B6B]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFD93D]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#6BCB77]" />
