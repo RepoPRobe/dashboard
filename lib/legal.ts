@@ -6,17 +6,15 @@ export type LegalDocumentName =
   | "terms-of-service";
 
 export function readLegalDocument(name: LegalDocumentName): string {
-  const candidates = [
-    path.resolve(process.cwd(), "..", "legal"),
-    path.resolve(process.cwd(), "legal"),
-  ];
-  const legalDirectory = candidates.find((candidate) =>
-    fs.existsSync(path.join(candidate, `${name}.md`)),
+  const documentPath = path.resolve(
+    process.cwd(),
+    "legal",
+    `${name}.md`,
   );
 
-  if (!legalDirectory) {
+  if (!fs.existsSync(documentPath)) {
     throw new Error(`Legal document not found: ${name}.md`);
   }
 
-  return fs.readFileSync(path.join(legalDirectory, `${name}.md`), "utf8");
+  return fs.readFileSync(documentPath, "utf8");
 }

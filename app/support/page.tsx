@@ -2,17 +2,17 @@
 
 import Image from "next/image";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import AppHeader from "@/components/AppHeader";
+import LoginButtons from "@/components/LoginButtons";
 import SupportConfirmationDialog from "@/components/SupportConfirmationDialog";
 import { Button } from "@/components/ui/button";
 import { isDisposableEmail } from "@/lib/disposable-email";
 import { ImagePlus, LoaderCircle, X } from "lucide-react";
 
 
-const MAX_ATTACHMENTS = Number(process.env.NEXT_PUBLIC_MAX_ATTACHMENTS) ?? 4;
-const MAX_FILE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE) ?? 4 * 1024 * 1024;
+const MAX_ATTACHMENTS = Number(process.env.NEXT_PUBLIC_MAX_ATTACHMENTS ?? 4);
+const MAX_FILE_SIZE = Number(process.env.NEXT_PUBLIC_MAX_FILE_SIZE ?? 4 * 1024 * 1024);
 const ACCEPTED_IMAGE_TYPES = process.env.NEXT_PUBLIC_ACCEPTED_IMAGE_TYPES?.split(',').map(type => type.trim()) ?? ["image/png", "image/jpeg"];
 
 interface AttachmentDraft {
@@ -26,7 +26,6 @@ const getReadableSupportedImageTypes = () => {
 
 export default function SupportPage() {
     const { data: session, status: sessionStatus } = useSession();
-    const router = useRouter();
     const [title, setTitle] = useState("");
     const [type, setType] = useState("bug");
     const [email, setEmail] = useState("");
@@ -37,12 +36,6 @@ export default function SupportPage() {
     const [submissionId, setSubmissionId] = useState<string | null>(null);
     const isSubmittingRef = useRef(false);
     const attachmentsRef = useRef(attachments);
-
-    useEffect(() => {
-        if (sessionStatus === "unauthenticated") {
-            router.replace("/");
-        }
-    }, [router, sessionStatus]);
 
     useEffect(() => {
         attachmentsRef.current = attachments;
@@ -92,11 +85,28 @@ export default function SupportPage() {
         });
     }
 
-    if (sessionStatus === "loading" || sessionStatus === "unauthenticated") {
+    if (sessionStatus === "loading") {
         return (
             <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 text-sm text-slate-600" role="status">
-                {sessionStatus === "loading" ? "Checking your account..." : "Returning to RepoPRobe..."}
+                Checking your account...
             </main>
+        );
+    }
+
+    if (sessionStatus === "unauthenticated") {
+        return (
+            <div className="min-h-screen bg-slate-50 text-slate-900">
+                <AppHeader currentPage="support" />
+                <main className="flex justify-center px-5 py-16 sm:px-8 sm:py-20">
+                    <section className="h-fit w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                        <h1 className="text-xl font-semibold">Sign in to contact support</h1>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">
+                            Sign in with GitHub to submit a support request.
+                        </p>
+                        <LoginButtons callbackUrl="/support" className="mt-5" />
+                    </section>
+                </main>
+            </div>
         );
     }
 
