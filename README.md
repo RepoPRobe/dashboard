@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RepoPRobe Dashboard
+
+**Real-time conflict awareness for GitHub Pull Requests.**
+
+RepoPRobe helps development teams identify potentially overlapping changes across pull requests before they become merge-time problems.
+
+The RepoPRobe Dashboard provides a centralized interface to monitor tracked repositories, review potential conflicts, inspect affected code blocks, and manage pull request tracking.
+
+## Features
+
+- **Repository Overview** — View repositories connected to RepoPRobe.
+- **Pull Request Tracking** — Monitor tracked pull requests and their processing status.
+- **Conflict Detection Results** — View potential overlaps between pull requests.
+- **Conflict Visualization** — Inspect affected pull requests, files, and code blocks.
+- **Activity Logs** — Review relevant RepoPRobe activities.
+- **Pull Request Management** — Perform available tracking and reprocessing actions.
+- **GitHub Authentication** — Access the dashboard through GitHub authentication.
+
+## How It Works
+
+1. Install the RepoPRobe GitHub App on your repositories.
+2. RepoPRobe receives relevant GitHub events and tracks pull requests.
+3. The backend processes pull request file changes.
+4. Potentially overlapping changes are identified.
+5. View conflict information and related activity through the dashboard.
+
+## Tech Stack
+
+- Frontend: Web application
+- Backend: RepoPRobe Server
+- Authentication: GitHub OAuth
+- Data storage: MongoDB
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js
+- npm
+- A GitHub OAuth application configured for local development
+- Access to a running RepoPRobe Server instance
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Refer to `.env.example` for the required environment variables. Configure the GitHub OAuth credentials and backend API URL before running the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Related Repository
 
-## Learn More
+- **RepoPRobe Server:** Backend services responsible for GitHub integrations, pull request processing, conflict detection, and data management.
 
-To learn more about Next.js, take a look at the following resources:
+## Links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- GitHub Organization: https://github.com/RepoPRobe
+- GitHub App: https://github.com/apps/repoprobe
+- Dashboard: https://repoprobe.vercel.app
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the [MIT License](../../LICENSE).
