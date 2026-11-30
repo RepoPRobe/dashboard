@@ -219,7 +219,7 @@ function DemoPlayer({
           type="button"
           onClick={() => setIsExpanded((expanded) => !expanded)}
           aria-label={isExpanded ? "Close expanded video" : "Expand video"}
-          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-transparent bg-black/10 text-white/75 shadow-none backdrop-blur-sm transition hover:border-white/10 hover:bg-white/[0.07] hover:text-white focus-visible:border-white/15 focus-visible:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+          className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-transparent bg-black/10 text-white/75 shadow-none backdrop-blur-sm transition hover:border-white/10 hover:bg-white/[0.07] hover:text-white focus-visible:border-white/15 focus-visible:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
         >
           {isExpanded ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
         </button>
