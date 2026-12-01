@@ -50,7 +50,8 @@ const features = [
   },
 ];
 
-const GITHUB_APP_URL = 'https://github.com/apps/repoprobe';
+const GITHUB_APP_URL = "https://github.com/apps/repoprobe";
+const GITHUB_ORGANIZATION_URL = "https://github.com/RepoPRobe";
 
 const workflowSteps = [
   {
@@ -714,6 +715,14 @@ export default function LandingPage() {
           <nav aria-label="Legal pages" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-indigo-100/70">
             <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+            <Link
+              href={GITHUB_ORGANIZATION_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-white"
+            >
+              GitHub
+            </Link>
           </nav>
         </div>
       </footer>
