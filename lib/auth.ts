@@ -38,11 +38,11 @@ export const authOptions: NextAuthOptions = {
                         }),
                     });
                     const responseText = await response.text();
-                    let parsed: { success?: boolean; token?: string };
+                    let parsed: unknown;
                     try {
                         parsed = JSON.parse(responseText);
                     } catch {
-                        console.error('[/github-login] Non-JSON response:', {
+                        console.info('[/github-login] Non-JSON response:', {
                             url: `${process.env.NEXT_PUBLIC_SERVER_URL}/github-login`,
                             status: response.status,
                             contentType: response.headers.get('content-type'),
@@ -52,20 +52,25 @@ export const authOptions: NextAuthOptions = {
                             rateLimitReset: response.headers.get('x-ratelimit-reset'),
                             server: response.headers.get('server'),
                             via: response.headers.get('via'),
-                            body: responseText.slice(0, 500),
+                            bodyLength: responseText.length,
                         });
                         throw new Error('RepoPRobeLoginFailed');
                     }
-                    if (response.ok && parsed.success && parsed.token) {
-                        token.repoProbeAuthToken = parsed.token;
+                    const parsedObject =
+                        typeof parsed === 'object' && parsed !== null
+                            ? parsed as Record<string, unknown>
+                            : null;
+                    const success = parsedObject?.success === true;
+                    const tokenValue = parsedObject?.token;
+                    if (response.ok && success && typeof tokenValue === 'string') {
+                        token.repoProbeAuthToken = tokenValue;
                         delete token.error;
                     } else {
-                        console.error('[/github-login] Request failed:', {
+                        console.info('[/github-login] Request failed:', {
                             url: `${process.env.NEXT_PUBLIC_SERVER_URL}/github-login`,
                             status: response.status,
                             contentType: response.headers.get('content-type'),
-                            success: parsed.success,
-                            message: 'message' in parsed ? (parsed as { message?: string }).message : undefined,
+                            success,
                         });
                         throw new Error('RepoPRobeLoginFailed');
                     }
