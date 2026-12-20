@@ -62,7 +62,7 @@ export const authOptions: NextAuthOptions = {
                             : null;
                     const success = parsedObject?.success === true;
                     const tokenValue = parsedObject?.token;
-                    if (response.ok && success && typeof tokenValue === 'string') {
+                    if (response.ok && success && typeof tokenValue === 'string' && tokenValue.length > 0) {
                         token.repoProbeAuthToken = tokenValue;
                         delete token.error;
                     } else {
@@ -71,6 +71,7 @@ export const authOptions: NextAuthOptions = {
                             status: response.status,
                             contentType: response.headers.get('content-type'),
                             success,
+                            ...(typeof parsedObject?.message === 'string' ? { message: parsedObject.message } : {}),
                         });
                         throw new Error('RepoPRobeLoginFailed');
                     }
