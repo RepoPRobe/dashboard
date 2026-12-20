@@ -37,11 +37,36 @@ export const authOptions: NextAuthOptions = {
                                 : 0,
                         }),
                     });
-                    const parsed: { success?: boolean; token?: string } = await response.json();
+                    const responseText = await response.text();
+                    let parsed: { success?: boolean; token?: string };
+                    try {
+                        parsed = JSON.parse(responseText);
+                    } catch {
+                        console.error('[/github-login] Non-JSON response:', {
+                            url: `${process.env.NEXT_PUBLIC_SERVER_URL}/github-login`,
+                            status: response.status,
+                            contentType: response.headers.get('content-type'),
+                            retryAfter: response.headers.get('retry-after'),
+                            rateLimit: response.headers.get('x-ratelimit-limit'),
+                            rateLimitRemaining: response.headers.get('x-ratelimit-remaining'),
+                            rateLimitReset: response.headers.get('x-ratelimit-reset'),
+                            server: response.headers.get('server'),
+                            via: response.headers.get('via'),
+                            body: responseText.slice(0, 500),
+                        });
+                        throw new Error('RepoPRobeLoginFailed');
+                    }
                     if (response.ok && parsed.success && parsed.token) {
                         token.repoProbeAuthToken = parsed.token;
                         delete token.error;
                     } else {
+                        console.error('[/github-login] Request failed:', {
+                            url: `${process.env.NEXT_PUBLIC_SERVER_URL}/github-login`,
+                            status: response.status,
+                            contentType: response.headers.get('content-type'),
+                            success: parsed.success,
+                            message: 'message' in parsed ? (parsed as { message?: string }).message : undefined,
+                        });
                         throw new Error('RepoPRobeLoginFailed');
                     }
                 } catch (error) {
